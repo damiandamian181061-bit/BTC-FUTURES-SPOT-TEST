@@ -6,7 +6,10 @@ import contextlib, io, os, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 
+import pandas as pd
+
 from btc_bot import cli, config
+from btc_bot.strategy import signals as S
 from btc_bot.trading import exchange as X
 from btc_bot.trading import ledger as L
 
@@ -128,9 +131,24 @@ class T4_api(unittest.TestCase):
         j = r.json(); self.assertEqual(j["total"], 1); self.assertEqual(j["rows"][0]["message"], "hello")
         self.assertEqual(self.c.get("/api/ledger/secrets").status_code, 404)
 
+    def signals_with_candles_ending(self, days_from_today):
+        """/api/signals on made-up, steadily rising candles, so the result does not depend on how old data/ is.
+        Candles after the current time are ignored by current_state()."""
+        end = pd.Timestamp.now(tz="UTC").normalize() + pd.Timedelta(days=days_from_today)
+        idx = pd.date_range(end=end, periods=260 * 24, freq=pd.Timedelta(hours=1))
+        candles = pd.DataFrame({"close": [100.0 + i for i in range(len(idx))]}, index=idx)
+        with mock.patch.object(S, "load_hourly", return_value=candles):
+            return self.c.get("/api/signals").json()
+
     def test_signals(self):
-        j = self.c.get("/api/signals").json()
-        self.assertIn(j["b_target"], (0, 1)); self.assertIn("ok", j)
+        j = self.signals_with_candles_ending(2)
+        self.assertEqual((j["ok"], j["errors"]), (True, []))
+        self.assertEqual((j["b_target"], j["a_allowed"]), (1, True))
+
+    def test_signals_on_stale_data_give_no_target(self):
+        j = self.signals_with_candles_ending(-3)
+        self.assertEqual((j["ok"], j["b_target"], j["a_allowed"]), (False, None, None))
+        self.assertTrue(j["errors"])
 
     def test_accounts_without_keys_is_503(self):
         with mock.patch.object(X, "load_secrets", side_effect=X.SecretsError("empty or missing: B_SPOT_API_KEY")):
