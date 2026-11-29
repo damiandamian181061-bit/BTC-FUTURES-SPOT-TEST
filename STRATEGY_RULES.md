@@ -118,8 +118,9 @@ holding. Only on a legal venue. Until then, **paper/testnet only** (UK: FCA reta
 Thailand: SEC proposal not adopted as of Nov 2026).
 
 ### 3.5 Why limit orders are compulsory
-A's average edge is about **+6 bp before fees**. Maker fees cost ~4 bp per round trip; taker fees ~10 bp. At maker
-fees A makes money; at taker fees it loses ~8-10%/yr. **The fee is the whole edge**, so a missed fill is better than
+A's average edge is about **+10 bp before fees** (+9.7 bp a trade, Apr 2020 - Jul 2026). Maker fees cost ~4 bp per
+round trip, leaving +5.7 bp; taker fees ~10 bp, leaving -0.3 bp (all trades at taker fees: -0.7%/yr over the whole
+period, -3.7%/yr in 2023 - Jul 2026). **Paying taker fees removes the whole edge**, so a missed fill is better than
 a market order.
 
 ### 3.6 What to expect from A (backtest with the corrected filter, after maker fees, 1x size)
@@ -133,9 +134,9 @@ a market order.
 - ~216 trades a year; zero in a deep bear (none at all in 2022). Win rate 51.6%: barely more than a coin flip, and
   the edge is in slightly bigger wins. Best window +5.5%, worst -4.3%.
 - Years: 2020 +28%, 2021 +16%, 2022 0% (no trades), 2023 +5%, 2024 +24%, 2025 +13%, 2026 to 15 Nov -7%.
-- **Status: on probation.** The Aug-Nov 2026 holdout was A's worst stretch on record (~3 standard errors below the
-  backtest average). One bad quarter does not trigger the kill switch (6.2), but A stays on paper until it proves
-  itself with real fills.
+- **Status: on probation.** The Aug-Nov 2026 holdout was among A's worst stretches (only 2% of 107-day windows from
+  Apr 2020 to Jul 2026 did worse; ~3 standard errors below the backtest average). One bad quarter does not trigger the
+  kill switch (6.2), but A stays on paper until it proves itself with real fills.
 
 ---
 
@@ -275,3 +276,4 @@ Residual check: the proxy (20:00 candle close = price at 21:00) is 5 minutes aft
 | 16 Nov 2026 | 1.1 | No rule change. `code/dashboard.py` built: computes every 6.2 trigger daily from the paper logs and recomputes each logged decision with `signals.py`. Status note added to the 6.2 A-quarters row (simulated holdout quarters both negative) | Step 4 reporting; the note is context only, the switch still counts paper quarters |
 | 17 Nov 2026 | 1.1 | No rule change. The scheduled bot moved from the laptop to the DigitalOcean Droplet (cron, same UTC times; `deploy/digitalocean/README.md`) | The laptop slept through the 17 Nov 20:55/21:00 runs |
 | 17 Nov 2026 | 1.1 | No rule change, execution fix. A commands started before 20:50 UTC now never open a window: a-precheck and a-enter do nothing (WARN alert), and a-exit closes any leftover position at market at once, booked to the previous day. Tests: `backend/tests/test_a_window_guard.py` | A late catch-up after midnight was taken as the NEW day's window, so a-enter could post a buy until 21:05 and a-exit could hold past 23:00. That would break 3.2 and 3.3 |
+| 29 Nov 2026 | 1.1 | No rule change. Two statements corrected. 3.5: A earns +9.7 bp before fees (was "+6"), and with every trade at taker fees loses 0.7%/yr (was "8-10%", the figure for the window traded every day). 3.6: the holdout was not A's worst stretch; 2% of 107-day windows did worse, the worst -8.3% to Sep 2023 | Checked against the code while correcting the write-up |

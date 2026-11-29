@@ -1,7 +1,7 @@
 # BTC Trend + Evening-Window Strategy: Research Write-up
 
 **Author:** Damian Craddock (analysis assisted by Claude)
-**Date:** 16 November 2026; figures corrected 29 November 2026
+**Date:** 16 November 2026; figures corrected and holdout result added 29 November 2026
 **Status:** Backtest complete; paper-traded on Binance Demo since November 2026. No real money.
 
 > **Correction: look-ahead in Strategy A's filter.** The original backtest let A trade on day D only if day D's
@@ -43,6 +43,8 @@ Combined as one portfolio (B as the main holding, A traded on top at 1× account
 | Whole period (Apr 2020 – Jul 2026) | +41%/yr, max drawdown −77% | +76%/yr, max drawdown −58%, Sharpe 1.25 |
 
 The portfolio beat buy-and-hold in six of seven halving-cycle phases; in the first year after the 2024 halving it returned +31% against +33%, with a smaller drawdown. It also finished slightly behind in calendar 2023 and 2024, and it still lost 50% in calendar 2022. It is a risk-reduction strategy around Bitcoin's trend, not a way to avoid Bitcoin's risk.
+
+**After the research data ended** (1 August to 15 November 2026, rules unchanged), B gained 24.5% and the combination 15.8%, against 3.9% for buy & hold. **A lost 7.0%**, so adding it to B made the result worse (section 5.3).
 
 ---
 
@@ -170,6 +172,23 @@ Operating statistics: B switches ≈ 19 times a year (≈ 2% a year in fees). A 
 
 See `charts/equity_curves.png` and `charts/drawdowns.png`.
 
+### 5.3 After the research period: 1 August to 15 November 2026
+
+The same code and parameters were then run on 107 days that played no part in the research.
+
+| | Total return | Max drawdown |
+|---|---|---|
+| Buy & hold | +3.9% | −25.9% |
+| B alone | +24.5% | −6.9% |
+| **A alone (1×)** | **−7.0%** | −9.2% |
+| B + A (1×) | +15.8% | −10.4% |
+
+A traded on 84 of the 107 days, won 47.6% of those trades and averaged −8.6 bp a trade after maker fees, against +5.7 bp in the backtest (about three standard errors below it). Only 2% of 107-day windows from April 2020 to July 2026 were worse for A. In this period, adding A to B lowered the return and deepened the drawdown.
+
+Three and a half months is too short to settle whether A's effect has gone, but the result is a warning sign. A is on probation: it stays on paper until real fills can be measured, and is stopped if its 90-day average per trade is negative for two consecutive quarters ([STRATEGY_RULES.md](../STRATEGY_RULES.md) sections 3.6 and 6.2).
+
+See `charts/holdout_equity.png`.
+
 ---
 
 ## 6. Limitations and risks
@@ -193,6 +212,7 @@ From the project root (in WSL on Windows):
 export PYTHONPATH=backend/src
 python3 -m btc_bot backtest                    # section 5, corrected; redraws three charts in charts/
 python3 -m btc_bot backtest --original-filter  # section 5 as it was before the correction
+python3 -m btc_bot holdout --end 2026-11-15    # section 5.3; redraws charts/holdout_equity.png
 ```
 
 `backtest` cuts the data at 31 July 2026 itself. `analysis` does not, so for sections 3.3, 4.1, 4.3 and the "every day" row of 4.2 give it a cut copy:
@@ -234,7 +254,7 @@ No script in the repo prints sections 3.1, 3.2 and 4.4, the 10-of-2,297-days cou
 
 Not re-checked: the fee share on a £10 micro future (3.1), and the outside facts and references (fee schedule, regulation, published research).
 
-Charts: `equity_curves.png` and `drawdowns.png` show the corrected run, and `hour_of_day.png` does not depend on the filter. `charts/holdout_equity.png` (the August–November 2026 holdout, not part of this write-up) was drawn with the original filter.
+Charts: `equity_curves.png`, `drawdowns.png` and `holdout_equity.png` show the corrected filter, and `hour_of_day.png` does not depend on the filter.
 
 `backend/src/btc_bot/data/build_dataset.py` (`btc-bot build-dataset`) rebuilds `data/btc_1h.csv` from the raw monthly Binance zips (not included; see section 2 for the source).
 
