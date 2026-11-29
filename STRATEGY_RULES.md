@@ -206,7 +206,7 @@ disagree on 11 of 2,404 days.
 
 B was never affected (it already used yesterday's close). Since step 3 (16 Nov 2026) `backtest.py` and `fresh_oos.py`
 use the corrected filter via `signals.py` (`--original-filter` reproduces the old figures). `docs/STRATEGY_WRITEUP.md`
-still shows the original figures. **This file is the reference.**
+was restated with the corrected figures on 29 Nov 2026. **This file is the reference.**
 
 Residual check: the proxy (20:00 candle close = price at 21:00) is 5 minutes after the 20:55 decision. Using the
 19:00 candle close (price at 20:00, an hour before) instead: A whole period +13.1%/yr (vs +13.0%), out of sample

@@ -49,7 +49,7 @@ summary after the 23:10 run that also works as a heartbeat.
 | Guide | Read it for |
 |---|---|
 | [Strategy rules](STRATEGY_RULES.md) | the exact rules, expected numbers, kill switches, change log |
-| [Research write-up](docs/STRATEGY_WRITEUP.md) | the data, every test and every table (original, pre-correction numbers; the rules file has the corrected ones) |
+| [Research write-up](docs/STRATEGY_WRITEUP.md) | the data, every test and every table, with the corrected (no look-ahead) results |
 | [Backend](backend/README.md) | the `btc_bot` Python package, the `btc-bot` commands, the API, local development |
 | [Front end](frontend/README.md) | the Vite + React dashboard app and how it gets its data |
 | [Deployment](deploy/digitalocean/README.md) | the Droplet: bot schedule, dashboard, HTTPS and login, keys, rollback |
