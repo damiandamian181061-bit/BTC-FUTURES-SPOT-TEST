@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- app mark, drawn by hand for this project: a sky squircle, a glass plate, the paper line over the dashed expected line -->
+  <defs>
+    <radialGradient id="a" cx="18%" cy="12%" r="80%"><stop offset="0" stop-color="#4b63d8"/><stop offset="1" stop-color="#4b63d8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="90%" cy="95%" r="75%"><stop offset="0" stop-color="#17a2b8"/><stop offset="1" stop-color="#17a2b8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#141a3f"/>
+  <rect width="512" height="512" rx="116" fill="url(#a)"/>
+  <rect width="512" height="512" rx="116" fill="url(#b)"/>
+  <rect x="72" y="104" width="368" height="304" rx="72" fill="url(#g)" stroke="url(#e)" stroke-width="4"/>
+  <path d="M120 318 L196 286 L262 300 L330 236 L392 206" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M120 300 L196 300 L262 252 L330 262 L392 176" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="392" cy="176" r="18" fill="#fff"/>
+</svg>

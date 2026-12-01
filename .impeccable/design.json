@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: BTC paper trading",
+  "extensions": {
+    "colorMeta": {
+      "tint": { "role": "primary", "displayName": "System Blue Tint", "canonical": "#0066d6", "tonalRamp": ["oklch(22% 0.07 255)", "oklch(32% 0.11 255)", "oklch(42% 0.15 255)", "oklch(52% 0.19 255)", "oklch(62% 0.17 255)", "oklch(72% 0.13 255)", "oklch(84% 0.07 255)", "oklch(95% 0.02 255)"] },
+      "tint-dark": { "role": "primary", "displayName": "System Blue Tint (dark)", "canonical": "#4da3ff" },
+      "good": { "role": "secondary", "displayName": "Positive Green", "canonical": "#248a3d", "tonalRamp": ["oklch(22% 0.05 150)", "oklch(32% 0.08 150)", "oklch(42% 0.11 150)", "oklch(54% 0.14 150)", "oklch(66% 0.17 150)", "oklch(76% 0.15 150)", "oklch(86% 0.08 150)", "oklch(95% 0.03 150)"] },
+      "good-dark": { "role": "secondary", "displayName": "Positive Green (dark)", "canonical": "#30d158" },
+      "warn": { "role": "secondary", "displayName": "Caution Amber", "canonical": "#a84b00", "tonalRamp": ["oklch(24% 0.05 55)", "oklch(34% 0.09 55)", "oklch(46% 0.12 55)", "oklch(56% 0.15 55)", "oklch(68% 0.17 65)", "oklch(78% 0.15 70)", "oklch(88% 0.08 75)", "oklch(96% 0.03 80)"] },
+      "warn-dark": { "role": "secondary", "displayName": "Caution Amber (dark)", "canonical": "#ff9f0a" },
+      "bad": { "role": "secondary", "displayName": "Alert Red", "canonical": "#d70015", "tonalRamp": ["oklch(22% 0.07 27)", "oklch(32% 0.12 27)", "oklch(44% 0.17 27)", "oklch(54% 0.21 27)", "oklch(64% 0.20 27)", "oklch(74% 0.15 25)", "oklch(85% 0.08 22)", "oklch(95% 0.02 20)"] },
+      "bad-dark": { "role": "secondary", "displayName": "Alert Red (dark)", "canonical": "#ff6961" },
+      "series-paper": { "role": "tertiary", "displayName": "Paper Blue", "canonical": "#0071e3" },
+      "series-paper-dark": { "role": "tertiary", "displayName": "Paper Blue (dark, sky cyan)", "canonical": "#5ac8fa" },
+      "series-expected": { "role": "tertiary", "displayName": "Expected Grey", "canonical": "#86868b" },
+      "series-expected-dark": { "role": "tertiary", "displayName": "Expected Grey (dark)", "canonical": "#a1a1a6" },
+      "series-bh": { "role": "tertiary", "displayName": "Buy & Hold Orange", "canonical": "#e65f00" },
+      "series-bh-dark": { "role": "tertiary", "displayName": "Buy & Hold Orange (dark)", "canonical": "#ff9f0a" },
+      "gauge-cool": { "role": "tertiary", "displayName": "Gauge Cool", "canonical": "#5ac8fa" },
+      "gauge-warm": { "role": "tertiary", "displayName": "Gauge Warm", "canonical": "#ffb340" },
+      "label": { "role": "neutral", "displayName": "Label", "canonical": "#1d1d1f", "tonalRamp": ["#1d1d1f", "rgba(29,29,31,0.72)", "rgba(29,29,31,0.62)", "rgba(60,60,67,0.14)", "rgba(120,120,128,0.22)", "rgba(120,120,128,0.14)", "rgba(255,255,255,0.55)", "#ffffff"] },
+      "glass": { "role": "neutral", "displayName": "Module Glass", "canonical": "rgba(255, 255, 255, 0.5)" },
+      "glass-strong": { "role": "neutral", "displayName": "Floating Glass", "canonical": "rgba(255, 255, 255, 0.7)" },
+      "glass-inner": { "role": "neutral", "displayName": "Thumb Glass", "canonical": "rgba(255, 255, 255, 0.55)" },
+      "sky-bear-a": { "role": "neutral", "displayName": "Bear Sky Periwinkle", "canonical": "#adc2f3" },
+      "sky-bear-a-dark": { "role": "neutral", "displayName": "Bear Night Indigo", "canonical": "#2f4cb0" },
+      "sky-bull-a": { "role": "neutral", "displayName": "Bull Sky Peach", "canonical": "#ffc59f" },
+      "sky-bull-a-dark": { "role": "neutral", "displayName": "Bull Night Rust", "canonical": "#8f3d16" },
+      "sky-mixed-a": { "role": "neutral", "displayName": "Mixed Sky Violet", "canonical": "#cbbcf5" },
+      "sky-mixed-a-dark": { "role": "neutral", "displayName": "Mixed Night Violet", "canonical": "#5a3a9a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero combined return only, one per screen; weight 250, tabular." },
+      "headline": { "displayName": "Large Title", "purpose": "The page's large title; 40px from 1024px (headline-wide)." },
+      "title": { "displayName": "Stat Title", "purpose": "Stat values and the regime name inside modules; 22px small variant." },
+      "yardstick": { "displayName": "Yardstick", "purpose": "Expected and buy & hold figures beside the hero; 19px on phones." },
+      "body": { "displayName": "Body", "purpose": "Default text; list titles at 600; prose to 72ch." },
+      "module-heading": { "displayName": "Module Heading", "purpose": "A module's own title with a 16px drawn icon, label-2." },
+      "caption": { "displayName": "Caption", "purpose": "Sub-lines, legends, footnotes." },
+      "label": { "displayName": "Label", "purpose": "Pills, table headers, meter legends." },
+      "tab-label": { "displayName": "Tab Label", "purpose": "Under tab-bar icons." }
+    },
+    "shadows": [
+      { "name": "glass-rest", "value": "0 1px 2px rgba(22, 32, 72, 0.05), 0 14px 34px -12px rgba(22, 32, 72, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95)", "purpose": "Every glass module and bar (light). Dark: 0 1px 2px rgba(0,0,0,0.2), 0 16px 40px -14px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.38)." },
+      { "name": "glass-lift", "value": "0 2px 6px rgba(22, 32, 72, 0.08), 0 22px 48px -14px rgba(22, 32, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95)", "purpose": "Hover on a linked module, with a 2px rise. Dark: 0 2px 8px rgba(0,0,0,0.3), 0 24px 56px -12px rgba(0,0,0,0.7)." },
+      { "name": "thumb", "value": "inset 0 1px 0 var(--edge-hi), 0 4px 14px -6px rgba(10, 20, 60, 0.25)", "purpose": "Sliding selection thumbs and the next-run tile." },
+      { "name": "glass-material", "value": "backdrop-filter: blur(26px) saturate(175%); specular rim: 1px masked linear-gradient(140deg, edge-hi, edge-lo 32%, edge-lo 68%, 60% edge-hi)", "purpose": "The Liquid Glass material on every raised surface; floating bars add an SVG displacement lens in Chromium (band 16-22px, scale 26-34, blur 2.5, saturate 1.8)." }
+    ],
+    "motion": [
+      { "name": "glide", "value": "cubic-bezier(0.25, 1.08, 0.4, 1) 0.38s-0.42s", "purpose": "Selection thumbs in the tab bar, sidebar and segmented control; a slight overshoot." },
+      { "name": "settle", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Module lift (0.2s), gauge knob (0.8s), view enter (0.34s), sky regime crossfade (1.4s on registered --sky-* properties)." },
+      { "name": "sheet", "value": "cubic-bezier(0.2, 0.9, 0.25, 1) 0.42s", "purpose": "Sheet rises 24px from 0.98 scale; slides up from the edge on phones." },
+      { "name": "view-swap", "value": "out 0.16s ease-in to opacity 0 + blur 6px; in 0.34s settle from opacity 0 + blur 8px + 8px down", "purpose": "Blur crossfade between views via view transitions." },
+      { "name": "press", "value": "transform 0.15s; scale 0.97 (button), 0.94 (icon button), 0.99 (linked module)", "purpose": "Press feedback." },
+      { "name": "reduced-motion", "value": "all animations and transitions off", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "max-width: 639px" },
+      { "name": "tablet", "value": "640px-1023px" },
+      { "name": "laptop", "value": "min-width: 1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tint Button",
+      "kind": "button",
+      "refersTo": "button-tint",
+      "description": "Default action capsule: tint text on the tint wash.",
+      "html": "<button class=\"ds-btn\">Refresh</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: 600 14px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; background: var(--tint-fill, rgba(0,113,227,0.12)); color: var(--tint, #0066d6); transition: transform 0.15s, background-color 0.2s; } .ds-btn:hover { background: color-mix(in srgb, var(--tint, #0066d6) 20%, transparent); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid var(--tint, #0066d6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Secondary capsule on the neutral fill.",
+      "html": "<button class=\"ds-btn-plain\">Close</button>",
+      "css": ".ds-btn-plain { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: 600 14px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; background: var(--fill, rgba(120,120,128,0.14)); color: var(--label, #1d1d1f); transition: transform 0.15s; } .ds-btn-plain:active { transform: scale(0.97); } .ds-btn-plain:focus-visible { outline: 2px solid var(--tint, #0066d6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill-ok",
+      "description": "Colour, drawn icon and word together; ok, warn, bad and na tones.",
+      "html": "<span class=\"ds-pill ds-ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>OK</span> <span class=\"ds-pill ds-warn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>Watch</span> <span class=\"ds-pill ds-bad\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/></svg>Triggered</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 999px; font: 600 12px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; letter-spacing: 0.01em; white-space: nowrap; } .ds-pill svg { width: 13px; height: 13px; } .ds-ok { background: var(--good-fill, rgba(52,199,89,0.18)); color: var(--good, #248a3d); } .ds-warn { background: var(--warn-fill, rgba(255,149,0,0.2)); color: var(--warn, #a84b00); } .ds-bad { background: var(--bad-fill, rgba(255,59,48,0.15)); color: var(--bad, #d70015); }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Fill capsule track with a gliding glass thumb under the selected segment.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><span class=\"ds-seg-thumb\"></span><button role=\"radio\" aria-checked=\"true\">30 days</button><button role=\"radio\" aria-checked=\"false\">All</button></div>",
+      "css": ".ds-seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; border-radius: 999px; background: var(--fill, rgba(120,120,128,0.14)); } .ds-seg button { position: relative; z-index: 1; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: 500 13px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; color: var(--label-2, rgba(29,29,31,0.72)); cursor: pointer; transition: color 0.2s; } .ds-seg button[aria-checked='true'] { color: var(--label, #1d1d1f); font-weight: 600; } .ds-seg button:focus-visible { outline: 2px solid var(--tint, #0066d6); outline-offset: 2px; } .ds-seg-thumb { position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 2); border-radius: 999px; background: var(--glass-strong, rgba(255,255,255,0.7)); box-shadow: 0 2px 6px -1px rgba(10,20,60,0.2), inset 0 1px 0 var(--edge-hi, rgba(255,255,255,0.95)); transition: transform 0.38s cubic-bezier(0.25, 1.08, 0.4, 1); }"
+    },
+    {
+      "name": "Glass Module",
+      "kind": "card",
+      "refersTo": "module",
+      "description": "The Liquid Glass module: blur, saturation, specular rim, navy-tinted shadow, 26px corners, icon plus sentence-case title.",
+      "html": "<div class=\"ds-sky\"><section class=\"ds-module\"><header><h2><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>Signal now</h2></header><div class=\"ds-stat\">Bear</div><p class=\"ds-sub\">Price below its 50-day average.</p></section></div>",
+      "css": ".ds-sky { padding: 24px; background: radial-gradient(110% 85% at 8% 0%, #adc2f3, transparent 62%), radial-gradient(90% 80% at 100% 30%, #d2c5f4, transparent 60%), radial-gradient(120% 90% at 60% 110%, #a3dce6, transparent 62%), #e6ecf7; } .ds-module { position: relative; border-radius: 26px; padding: 16px 20px 20px; background: rgba(255,255,255,0.5); -webkit-backdrop-filter: blur(26px) saturate(175%); backdrop-filter: blur(26px) saturate(175%); box-shadow: 0 1px 2px rgba(22,32,72,0.05), 0 14px 34px -12px rgba(22,32,72,0.22), inset 0 1px 0 rgba(255,255,255,0.95); color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; transition: transform 0.2s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.2s; } .ds-module:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgba(22,32,72,0.08), 0 22px 48px -14px rgba(22,32,72,0.32), inset 0 1px 0 rgba(255,255,255,0.95); } .ds-module header { min-height: 30px; margin-bottom: 10px; display: flex; align-items: center; } .ds-module h2 { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: rgba(29,29,31,0.72); } .ds-module h2 svg { width: 16px; height: 16px; } .ds-stat { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', system-ui, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; } .ds-sub { margin: 6px 0 0; font-size: 13px; color: rgba(29,29,31,0.72); }"
+    },
+    {
+      "name": "Floating Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Phone and tablet navigation: a floating glass capsule with a gliding thumb under the active tab.",
+      "html": "<nav class=\"ds-tabbar\"><span class=\"ds-tab-thumb\"></span><a aria-current=\"page\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"m19 9-5 5-4-4-3 3\"/></svg>Overview</a><a><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 7 13.5 15.5 8.5 10.5 2 17\"/><path d=\"M16 7h6v6\"/></svg>B</a><a><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2\"/></svg>A</a><a><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>Health</a></nav>",
+      "css": ".ds-tabbar { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); width: min(440px, 100%); padding: 6px; border-radius: 999px; background: rgba(255,255,255,0.7); -webkit-backdrop-filter: blur(26px) saturate(175%); backdrop-filter: blur(26px) saturate(175%); box-shadow: 0 1px 2px rgba(22,32,72,0.05), 0 14px 34px -12px rgba(22,32,72,0.22), inset 0 1px 0 rgba(255,255,255,0.95); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; } .ds-tabbar a { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 54px; border-radius: 999px; color: #1d1d1f; font-size: 11px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; } .ds-tabbar a svg { width: 22px; height: 22px; } .ds-tabbar a[aria-current='page'] { color: var(--tint, #0066d6); } .ds-tabbar a:focus-visible { outline: 2px solid var(--tint, #0066d6); outline-offset: 2px; } .ds-tab-thumb { position: absolute; z-index: 0; top: 6px; left: 6px; height: 54px; width: calc((100% - 12px) / 4); border-radius: 999px; background: rgba(255,255,255,0.55); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 14px -6px rgba(10,20,60,0.3); transition: transform 0.42s cubic-bezier(0.25, 1.08, 0.4, 1); }"
+    },
+    {
+      "name": "Hero Numeral",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "The answer first: one ultra-thin tabular numeral with its yardsticks beside it.",
+      "html": "<div class=\"ds-hero\"><div class=\"ds-hero-num\">+2.4%</div><div class=\"ds-hero-cap\">Combined <span>since 16 Nov</span></div><dl class=\"ds-yard\"><div><dt>Expected</dt><dd>+1.9%</dd></div><div><dt>Buy &amp; hold</dt><dd>-6.1%</dd></div></dl></div>",
+      "css": ".ds-hero { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; color: #1d1d1f; } .ds-hero-num { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', system-ui, sans-serif; font-weight: 250; font-size: clamp(68px, 10vw, 116px); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; } .ds-hero-cap { margin-top: 10px; font-size: 17px; font-weight: 600; } .ds-hero-cap span { font-weight: 400; color: rgba(29,29,31,0.72); } .ds-yard { display: flex; gap: 14px 28px; margin: 18px 0 0; } .ds-yard dt { font-size: 13px; color: rgba(29,29,31,0.72); } .ds-yard dd { margin: 2px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Runs Strip",
+      "kind": "custom",
+      "refersTo": "module",
+      "description": "Today's five runs in an hourly-forecast rhythm; the next run sits on an inner-glass tile.",
+      "html": "<div class=\"ds-runs\"><div class=\"ds-run\"><time>00:01</time><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#248a3d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span class=\"n\">B check</span><span class=\"s\">OK</span></div><div class=\"ds-run ds-next\"><time>20:55</time><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg><span class=\"n\">A precheck</span><span class=\"s\">Next</span></div></div>",
+      "css": ".ds-runs { display: grid; grid-template-columns: repeat(2, minmax(88px, 1fr)); gap: 6px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif; color: #1d1d1f; } .ds-run { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 14px; border-radius: 18px; text-align: center; } .ds-run time { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-run svg { width: 26px; height: 26px; } .ds-run .n { font-size: 13px; font-weight: 600; } .ds-run .s { font-size: 12px; color: rgba(29,29,31,0.72); } .ds-next { background: rgba(255,255,255,0.55); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 6px 18px -10px rgba(10,20,60,0.35); } .ds-next .s { color: var(--tint, #0066d6); font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Weather App for One Trading System",
+    "overview": "The ground is a sky. Four soft colour washes (three radial, one vertical gradient darkening toward the horizon) fill the whole viewport behind everything, and their colours are the market regime: periwinkle, aqua and lavender for bear by day, deep navy-indigo, teal and violet by night; peach, gold and rose for bull, rust and plum by night; violet and peach for mixed; a cool neutral grey when the regime is unknown. When the regime changes the sky crossfades over 1.4 s. Nothing else on the page carries the regime; the sky is the signal.\n\nOn that sky sits Apple-style Liquid Glass: translucent modules with heavy blur and saturation, a specular rim that is bright top-left, quiet through the middle and catches again bottom-right, and a soft drop shadow tinted toward navy. The floating bars (phone tab bar, top bar background) go further: in Chromium they refract what scrolls under them through an SVG displacement lens strongest at the rim; elsewhere they keep the blur. Controls are capsules, modules are continuous 26 px corners, type is SF Pro on Apple devices and Inter elsewhere, and the hero is one giant, ultra-thin tabular numeral. The topology borrows from the Weather app: a \"Runs today\" strip in the rhythm of the hourly forecast and a \"Last 14 days\" list in the rhythm of the ten-day forecast.\n\nDensity is calm. Detail is never deleted but tucked into expandable rows, detail grids and the About sheet. The system refuses the admin template (a sidebar over a grid of identical stat cards and tables) and the dark neon trading terminal.",
+    "keyCharacteristics": [
+      "The sky is the regime; glass floats over it; nothing else is decorated.",
+      "One interaction colour (tint), three status colours (good, warn, bad), three series colours (paper, expected, buy & hold). Each colour has exactly one job.",
+      "Capsules for every control; 26 px continuous corners for modules; hairline separators inside modules, never boxes in boxes.",
+      "A sliding glass thumb marks selection in the tab bar, sidebar and segmented controls, gliding with a slight overshoot.",
+      "Light and dark are full peers, each with its own sky, label, glass and status values; reduced transparency swaps glass for near-opaque panels."
+    ],
+    "rules": [
+      { "name": "The One Job Rule", "body": "Sky means regime, tint means interaction, green/amber/red mean state, the three series colours mean their three curves. A colour never borrows another's job.", "section": "colors" },
+      { "name": "The Night Sky Rule", "body": "Dark-scheme skies are deep colour, never black: navy-indigo for bear, rust-plum for bull, violet for mixed, and a slate blue when unknown.", "section": "colors" },
+      { "name": "The Never Colour Alone Rule", "body": "Every status shown in colour also carries a drawn icon and a word (pill, run strip, run grid with legend, cell strips with legend).", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Every number is set in tabular figures (.num, tables, hero, stat values, axis ticks, tooltip values).", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "No uppercase labels, no tracking-heavy small caps. Headings are sentence case and a module's heading is its own title, never a label above another heading.", "section": "typography" },
+      { "name": "The Glass Only Rule", "body": "Raised surfaces are glass (translucent, blurred, rimmed, softly shadowed). There are no opaque cards, no hard or offset shadows, and no borders standing in for elevation.", "section": "elevation" },
+      { "name": "The Reduced Transparency Rule", "body": "Under prefers-reduced-transparency, glass becomes 97 to 98 % opaque panels and every backdrop filter, including the lens, is removed.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put the regime on the sky and only on the sky; set data-regime on the root and let the 1.4 s sky transition carry the change.",
+      "Do build every raised surface from the glass material (glass, specular rim, glass rest shadow) and every floating bar from glass-strong.",
+      "Do use capsules (999 px) for every control and 26 px corners for modules.",
+      "Do pair every status colour with a drawn line icon and a word.",
+      "Do keep paper solid blue, expected dashed grey and buy & hold dashed orange in every chart and legend.",
+      "Do mark selection with a gliding glass thumb (cubic-bezier(0.25, 1.08, 0.4, 1), 0.38 to 0.42 s).",
+      "Do set every number in tabular figures and lead each screen with one display numeral at weight 250.",
+      "Do define both schemes for any new token, and a near-opaque fallback under reduced transparency.",
+      "Do separate rows inside a module with 1 px hairlines."
+    ],
+    "donts": [
+      "Don't use a black dark-mode ground; night skies are deep regime colour.",
+      "Don't add opaque cards, hard or offset shadows, or borders as elevation.",
+      "Don't let tint stand for status, or a status colour stand for interaction.",
+      "Don't nest boxes inside modules; use hairlines and inset glass-inner groups.",
+      "Don't set labels in uppercase or put a small label above a heading; a module's heading is its own title.",
+      "Don't use text glyphs or emoji as icons; icons are drawn line icons at stroke 2.",
+      "Don't build the admin-template layout (a grid of identical stat cards over tables) or a neon trading-terminal look."
+    ]
+  }
+}

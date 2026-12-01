@@ -1,0 +1,13 @@
+{
+  "name": "BTC paper trading",
+  "short_name": "BTC paper",
+  "description": "Read-only dashboard of a BTC trend and evening-window strategy, paper-traded on Binance demo accounts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1f30",
+  "theme_color": "#1a1f30",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

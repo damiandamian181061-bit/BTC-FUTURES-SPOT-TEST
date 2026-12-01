@@ -55,7 +55,17 @@ export function useDashboard(pollMs = 60_000) {
   useEffect(() => {
     void refresh()
     const id = window.setInterval(() => void refresh(), pollMs)
-    return () => window.clearInterval(id)
+    // coming back to the tab (or the home-screen app) refreshes at once instead of waiting for the next poll
+    let last = Date.now()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && Date.now() - last > 30_000) void refresh()
+      last = Date.now()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.clearInterval(id)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [refresh, pollMs])
 
   return { data, source, error, loading, fetchedAt, refresh }
