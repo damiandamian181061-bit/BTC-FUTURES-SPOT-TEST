@@ -2,7 +2,8 @@
 # Laptop-side helper for the DigitalOcean dashboard mirror. Run from WSL; see deploy/digitalocean/README.md.
 #   bash deploy/digitalocean/do.sh keys     make the two SSH keys (once) and cloud-init.local.yml for the Droplet
 #   bash deploy/digitalocean/do.sh wait     wait until the Droplet's first-boot setup has finished
-#   bash deploy/digitalocean/do.sh push     copy the code to the Droplet, (re)build and start app + caddy, then sync
+#   bash deploy/digitalocean/do.sh push     copy the code to the Droplet (and remove files deleted from git since the
+#                                           last push), (re)build and start app + caddy, then sync
 #   bash deploy/digitalocean/do.sh sync     copy candles + paper logs to the Droplet (scripts/run.sh runs this after
 #                                           every scheduled command; does nothing while DO_HOST is unset)
 #   bash deploy/digitalocean/do.sh status   containers, health inside the Droplet, and what the public URL answers
@@ -60,10 +61,40 @@ cmd_wait() {
 
 cmd_push() {
   need_host
+  local list
+  list=$(mktemp) || die "mktemp failed"
+  git ls-files -z --cached --others --exclude-standard -- . ':(exclude)data' ':(exclude)charts' ':(exclude)_to_delete' > "$list" \
+    || die "git ls-files failed"
   echo "--- copying code to $HOST:$REMOTE_DIR"
-  git ls-files -z --cached --others --exclude-standard -- . ':(exclude)data' ':(exclude)charts' ':(exclude)_to_delete' \
-    | rsync -rtz --from0 --files-from=- --chmod=D755,F644 -e "ssh -i $ADMIN_KEY ${SSH_OPTS[*]}" ./ "deploy@$HOST:$REMOTE_DIR/" \
+  rsync -rtz --from0 --files-from="$list" --chmod=D755,F644 -e "ssh -i $ADMIN_KEY ${SSH_OPTS[*]}" ./ "deploy@$HOST:$REMOTE_DIR/" \
     || die "rsync of the code failed"
+  # rsync never deletes, so a file removed from git would stay on the Droplet (a stale .tsx once broke the image
+  # build). The Droplet keeps the list of files the last push copied (.deployed-files); whatever was on that list and
+  # is not on this one is removed. Files push never copied (.env, auth.caddy, anything made on the Droplet) are never
+  # on the list, so they are never touched. The very first push with a list only records it.
+  rsync -tz -e "ssh -i $ADMIN_KEY ${SSH_OPTS[*]}" "$list" "deploy@$HOST:$REMOTE_DIR/.deployed-files.new" \
+    || die "copying the file list failed"
+  rm -f "$list"
+  admin bash -s -- "$REMOTE_DIR" <<'REMOTE' || die "removing deleted files failed"
+set -euo pipefail
+export LC_ALL=C   # sort and comm must agree on the order
+cd "$1"
+new=.deployed-files.new; old=.deployed-files
+if [ -f "$old" ]; then
+  n=0
+  while IFS= read -r -d '' f; do
+    case "$f" in ''|/*|*..*|.deployed-files*) echo "kept (unsafe or reserved path): $f"; continue ;; esac
+    if [ -f "$f" ] || [ -L "$f" ]; then
+      rm -f -- "$f"; echo "removed: $f"; n=$((n + 1))
+      rmdir -p --ignore-fail-on-non-empty -- "$(dirname -- "$f")" 2>/dev/null || true   # drop folders left empty
+    fi
+  done < <(comm -z -23 <(sort -z "$old") <(sort -z "$new"))
+  echo "--- $n file(s) deleted from git since the last push removed from the Droplet"
+else
+  echo "--- first push with a file list: nothing removed, the list starts now"
+fi
+mv -f "$new" "$old"
+REMOTE
   echo "--- building and starting on the Droplet (first build takes a few minutes)"
   admin bash -s -- "$REMOTE_DIR/$HERE" "$SITE" <<'REMOTE' || die "remote build/start failed"
 set -euo pipefail

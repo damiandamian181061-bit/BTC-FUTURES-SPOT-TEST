@@ -98,6 +98,10 @@ Never have both machines' schedules on at the same time.
 - **Data** is written on the Droplet itself since the bot moved there (see above). Before that, the laptop synced it
   after every scheduled run (`do.sh sync`, logged in `data/paper/logs/sync.log`).
 - **Code changes:** `bash deploy/digitalocean/do.sh push` copies the working tree (tracked and new files, without
-  `data/`) and rebuilds.
+  `data/`) and rebuilds. Files deleted from git since the last push are removed on the Droplet too: it keeps the list
+  of what the last push copied in `/opt/btc-strategy/.deployed-files`, so files push never copied (`.env`,
+  `auth.caddy`) are never touched. Deploy between 00:05 and 20:45 UTC or after 23:12, never in the minutes before a
+  scheduled run (the image rebuild also replaces the bot's image).
+- **New folders the image needs** must also be added to the allow-list in the root `.dockerignore`.
 - **Turn the mirror off:** remove `DO_HOST` from `.env` (syncing stops) and destroy the Droplet in the control panel.
 - Ubuntu installs security updates by itself (unattended-upgrades). Docker images update only on `push`.
